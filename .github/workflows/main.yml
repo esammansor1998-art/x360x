@@ -1,0 +1,20 @@
+name: VPS_SERVER
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preparing VPS
+        run: |
+          sudo apt update
+          sudo apt install openssh-server -y
+          sudo service ssh start
+          sudo useradd -m admin
+          sudo adduser admin sudo
+          echo 'admin:admin@123' | sudo chpasswd
+          # استخدام أداة Ngrok أو Tmate لفتح المنفذ كما فعل صاحب الفيديو
+          curl -L https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz | tar xJ
+          ./tmate-2.4.0-static-linux-amd64/tmate -F
